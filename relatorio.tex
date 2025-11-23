@@ -1,0 +1,149 @@
+\documentclass[12pt, a4paper]{article}
+
+% --- PREÂMBULO (Configurações) ---
+\usepackage[a4paper, top=2.5cm, bottom=2.5cm, left=2cm, right=2cm]{geometry}
+\usepackage[utf8]{inputenc}     % Aceita acentos (ç, ã, é)
+\usepackage[T1]{fontenc}        % Codificação correta da fonte no PDF
+\usepackage[brazilian]{babel}   % Traduz nomes automáticos para Português
+\usepackage{lmodern}            % Fonte de alta qualidade
+
+% Pacotes Extras
+\usepackage{enumitem}           % Para listas personalizadas
+\setlist[itemize]{label=-}      % Define o marcador padrão como um traço
+\usepackage{amsmath}            % Para fórmulas matemáticas (se precisar)
+\usepackage{booktabs}           % Para tabelas profissionais
+\usepackage{graphicx}           % Para incluir imagens (prints)
+\usepackage{float}              % Para forçar imagens no lugar certo [H]
+\usepackage{hyperref}           % Para links clicáveis no PDF
+\usepackage{titlesec}           % Para formatar títulos
+
+% Configuração de cores dos links
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    filecolor=magenta,
+    urlcolor=blue,
+}
+
+% --- DADOS DO TRABALHO (Edite aqui) ---
+\title{\textbf{Relatório Técnico: Sistema de Gestão de Locadora de Veículos}}
+\author{
+    \textbf{Leandra Ramos} \\ % Coloquei seu nome aqui
+    Disciplina: Desenvolvimento Fullstack \\
+    \small{Trabalho Prático - Entrega Final}
+}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+% --- RESUMO ---
+\begin{abstract}
+\noindent
+Este relatório apresenta o desenvolvimento e a implementação de um sistema web completo (Fullstack) destinado à gestão operacional de uma locadora de veículos. O projeto integra uma API RESTful robusta, desenvolvida em .NET Core 8.0 (C\#) com persistência em banco de dados SQL Server, e uma interface de usuário moderna e responsiva construída em ReactJS. O sistema soluciona problemas de controle de inventário, gestão de clientes e automação do processo de locação, demonstrando a aplicação prática dos conceitos de arquitetura cliente-servidor, CRUD completo e relacionamentos entre entidades.
+\end{abstract}
+
+% --- SUMÁRIO ---
+\tableofcontents
+\newpage
+
+% --- CONTEÚDO ---
+
+\section{Introdução e Definição do Problema}
+A gestão manual ou descentralizada de locadoras de veículos frequentemente resulta em inconsistência de dados, como a locação de veículos indisponíveis ou erros no cadastro de clientes. O objetivo deste trabalho prático foi desenvolver uma solução tecnológica que centralize essas operações.
+
+O sistema proposto aborda os seguintes requisitos funcionais:
+\begin{itemize}
+    \item \textbf{Gestão de Inventário:} Cadastro detalhado de veículos e fabricantes.
+    \item \textbf{Gestão de Clientes:} Base de dados de clientes com validação e endereços vinculados.
+    \item \textbf{Controle de Fluxo:} Registro de aluguéis, calculando status (aberto/finalizado) automaticamente com base na data de devolução.
+\end{itemize}
+
+\section{Arquitetura e Tecnologias}
+A solução foi construída seguindo a arquitetura de camadas, separando claramente as responsabilidades entre o Back-end (regras de negócio e dados) e o Front-end (interface e experiência do usuário).
+
+\subsection{Back-end (API)}
+A API foi desenvolvida para ser o núcleo do sistema, expondo endpoints REST seguros e documentados.
+\begin{itemize}
+    \item \textbf{Linguagem:} C\# (.NET 8.0).
+    \item \textbf{Framework:} ASP.NET Core Web API.
+    \item \textbf{ORM:} Entity Framework Core (Code First) para mapeamento objeto-relacional.
+    \item \textbf{Banco de Dados:} SQL Server Express/LocalDB.
+    \item \textbf{Migrations:} Utilizadas para versionamento e criação automática do esquema do banco.
+\end{itemize}
+
+\subsection{Front-end (Interface)}
+A interface foi projetada para ser intuitiva e responsiva, permitindo o uso em diferentes dispositivos.
+\begin{itemize}
+    \item \textbf{Biblioteca:} ReactJS (Vite) para componentização.
+    \item \textbf{Estilização:} Bootstrap 5 para layout responsivo e componentes visuais.
+    \item \textbf{Comunicação HTTP:} Biblioteca Axios para consumo assíncrono da API.
+    \item \textbf{Roteamento:} React Router DOM para navegação SPA (Single Page Application), garantindo transições fluidas sem recarregamento da página.
+\end{itemize}
+
+\section{Desenvolvimento e Implementação}
+
+\subsection{Modelagem de Dados}
+O banco de dados foi estruturado para garantir a integridade referencial. As principais entidades são:
+\begin{itemize}
+    \item \textbf{Veículo:} Possui relacionamento N:1 com Fabricante.
+    \item \textbf{Cliente:} Possui relacionamento 1:1 com Endereço (tabela separada para normalização).
+    \item \textbf{Aluguel:} Entidade associativa que conecta Cliente e Veículo, registrando datas, valores e quilometragem.
+\end{itemize}
+
+\subsection{Funcionalidades do Front-end}
+O Front-end não apenas exibe dados, mas implementa regras de interface importantes:
+\begin{itemize}
+    \item \textbf{Feedback Visual:} Indicadores de carregamento (spinners) e mensagens de erro/sucesso.
+    \item \textbf{Filtros Dinâmicos:} Buscas em tempo real (ex: filtrar veículos por fabricante).
+    \item \textbf{Cálculo de Status:} A interface identifica visualmente se um aluguel está "Em Aberto" ou "Finalizado" verificando a existência da data de devolução.
+\end{itemize}
+
+\newpage
+\section{Resultados Obtidos (Telas do Sistema)}
+Abaixo são apresentadas as telas principais do sistema em funcionamento, demonstrando o cumprimento dos requisitos.
+
+\subsection{Dashboard Inicial}
+A tela inicial oferece acesso rápido aos módulos principais através de uma navegação intuitiva.
+
+% AQUI ENTRAM AS IMAGENS QUE VOCÊ TIROU OS PRINTS
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1.0\textwidth]{home.png}
+  \caption{Dashboard principal com menu de navegação.}
+\end{figure}
+
+\subsection{Módulo de Veículos}
+Tela de listagem de veículos com funcionalidade de filtro por fabricante integrada à API. O botão "Novo Veículo" permite o cadastro via formulário dedicado.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1.0\textwidth]{veiculos.png}
+  \caption{Gestão de Veículos com filtro ativo.}
+\end{figure}
+
+\subsection{Módulo de Clientes}
+O cadastro de clientes demonstra a capacidade de lidar com formulários complexos e entidades aninhadas (Cliente + Endereço), enviando um objeto JSON estruturado para o Back-end.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1.0\textwidth]{clientes.png}
+  \caption{Listagem de Clientes cadastrados.}
+\end{figure}
+
+\subsection{Módulo de Aluguéis (Regra de Negócio)}
+Esta tela materializa o processo principal. O usuário seleciona um cliente e um veículo disponíveis. O sistema exibe o status colorido (Verde para Finalizado, Amarelo para Em Aberto), facilitando a gestão visual.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1.0\textwidth]{alugueis.png}
+  \caption{Controle de Aluguéis com status dinâmico.}
+\end{figure}
+
+\section{Conclusão}
+O desenvolvimento deste sistema permitiu a aplicação prática de conceitos fundamentais da disciplina. A integração entre o ReactJS e a API .NET Core resultou em uma aplicação performática e organizada.
+
+Os principais desafios superados incluíram a configuração do CORS para comunicação entre domínios diferentes, a modelagem correta dos relacionamentos no Entity Framework e a gestão de estado no React para formulários complexos. O resultado final é um sistema funcional, que atende a todos os requisitos de CRUD e regras de negócio propostos, pronto para ser expandido com novas funcionalidades como autenticação e relatórios gerenciais.
+
+\end{document}

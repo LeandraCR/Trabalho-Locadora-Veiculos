@@ -1,0 +1,65 @@
+# --- Ignorar coisas do Back-end (.NET) ---
+bin/
+obj/
+.vs/
+*.user
+*.suo
+
+# --- Ignorar coisas do Front-end (React) ---
+node_modules/
+build/
+dist/
+.env
+
+# --- Ignorar arquivos de sistema ---
+.DS_Store
+Thumbs.db
+```
+
+### Passo 3: Criar o Repositório no Site do GitHub 🌐
+
+1.  Acesse [github.com](https://github.com) e faça login.
+2.  No canto superior direito, clique no **`+`** e depois em **"New repository"**.
+3.  **Repository name:** Coloque algo como `trabalho-locadora-fullstack`.
+4.  **Public/Private:** Escolha **Public** (para o professor ver).
+5.  **NÃO** marque nenhuma caixinha (Add README, .gitignore, etc). Deixe tudo vazio.
+6.  Clique no botão verde **"Create repository"**.
+
+Vai aparecer uma tela cheia de códigos. Deixe ela aberta, vamos usar já já.
+
+### Passo 4: Enviar os Arquivos pelo Terminal 🚀
+
+Volte para o terminal do VS Code (na pasta raiz do projeto) e digite estes comandos, um por um, apertando **Enter**:
+
+1.  **Iniciar o Git:**
+    ```powershell
+    git init
+    ```
+    *(Vai dizer "Initialized empty Git repository...")*
+
+2.  **Adicionar todos os arquivos:**
+    ```powershell
+    git add .
+    ```
+    *(Isso prepara os arquivos. Se aparecerem avisos "warning: LF will be replaced", pode ignorar).*
+
+3.  **Salvar a versão (Commit):**
+    ```powershell
+    git commit -m "Projeto Locadora Completo - Front e Back"
+    ```
+    *(Vai aparecer uma lista enorme de arquivos sendo salvos).*
+
+4.  **Mudar para a linha principal:**
+    ```powershell
+    git branch -M main
+    ```
+
+5.  **Conectar com o seu GitHub:**
+    * Volte na página do GitHub que você deixou aberta.
+    * Copie o código da seção **"…or push an existing repository from the command line"**.
+    * Deve ser algo parecido com: `git remote add origin https://github.com/SEU_USUARIO/trabalho-locadora-fullstack.git`
+    * **Cole esse comando no terminal e dê Enter.**
+
+6.  **Enviar tudo (Push):**
+    ```powershell
+    git push -u origin main
